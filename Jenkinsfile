@@ -1,14 +1,15 @@
 pipeline {
-  agent any
+  agent { docker {image 'node:24-alpine'}}
   stages {
-    stage('Build') {
-      steps { echo 'Building from GitHub' }
+    stage('Install') { 
+      steps { sh 'npm ci'} 
     }
-    stage('Show files') {
-      steps { sh 'ls -la' }
+    stage('Test') {
+      steps { sh 'npm test' }
     }
     stage('Deploy') {
       steps { echo 'Deploying' }
     }
   }
 }
+  
