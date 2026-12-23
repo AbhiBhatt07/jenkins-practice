@@ -61,7 +61,7 @@ pipeline {
                 // wait 5 sec for it to start
                 sleep 5
                 // check that it answers; if not, ht builds turns red
-                sh 'docker exec myapp wget -q0- http://127.0.0.1:3000'
+                sh 'docker exec myapp wget -qO- http://127.0.0.1:3000'
             }
         }
     }
