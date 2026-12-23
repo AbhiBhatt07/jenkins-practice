@@ -1,5 +1,9 @@
 pipeline {
   agent any
+  environment {
+    IMAGE = 'abhishekbhatt0/jenkins-practice'
+    TAG = "${env.BUILD_NUMBER}"
+  }
   stages {
     stage('Test') {
       agent {
@@ -13,14 +17,20 @@ pipeline {
         sh 'npm test'
       }
     }
-    stage('Docker login') {
+    stage('Build Image') {
       steps {
-        withCredentials([usernamePassword(credentialsId: 'dockerhub',
-        usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
-          sh 'echo "$DH_PASS" | docker login -u $DH_USER --password-stdin'
-        }
+        sh 'docker build -t $IMAGE:$TAG .'
       }
     }
+    stage('Push Image') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub', 
+        usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+          sh 'echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin'
+          sh 'docker push $IMAGE:$TAG'
+        }
+      }
+    } 
   }
   post {
     always {
@@ -28,3 +38,4 @@ pipeline {
     }
   }
 }
+
