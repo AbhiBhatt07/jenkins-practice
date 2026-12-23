@@ -1,5 +1,8 @@
 pipeline {
   agent any
+  triggers {
+    pollSCM('H/2 * * * *')   // check GitHub every 2 minutes
+  }
   environment {
     IMAGE = 'abhishekbhatt0/jenkins-practice'
     TAG = "${env.BUILD_NUMBER}"
