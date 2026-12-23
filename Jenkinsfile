@@ -55,7 +55,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 // remove the old app (no error if there is none)
-                sh 'docker rm -f mayapp || true'
+                sh 'docker rm -f myapp || true'
                 // start the new version
                 sh 'docker run -d --name myapp --restart unless-stopped -p 3000:3000 $IMAGE:$TAG'
                 // wait 5 sec for it to start
